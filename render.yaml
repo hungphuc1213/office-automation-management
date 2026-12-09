@@ -1,0 +1,26 @@
+# Render Blueprint: tạo API của AI Office trên Render (gói Free).
+# Render → New → Blueprint → chọn repo này. Khi được hỏi, điền AIOFFICE_ACCESS_CODE (mã để vào demo).
+services:
+  - type: web
+    name: ai-office-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: apps/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m aioffice.main
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: AIOFFICE_CLOUD
+        value: "1"
+      - key: AIOFFICE_DEFAULT_MODE   # cloud không có Ollama → chạy Mô phỏng (đổi được trong Cài đặt demo)
+        value: sim
+      - key: AIOFFICE_SECRET         # khoá ký phiên đăng nhập, giữ cố định để không bị văng khi server ngủ dậy
+        generateValue: true
+      - key: AIOFFICE_ACCESS_CODE    # mã truy cập demo — bạn tự đặt
+        sync: false
+      - key: AIOFFICE_CORS           # (tuỳ chọn) domain riêng của web, vd https://aioffice.datawithly.com
+        sync: false

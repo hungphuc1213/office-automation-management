@@ -1,0 +1,50 @@
+{
+  "_note": "Demo dùng model chạy ngay trên máy qua Ollama (miễn phí, không cần key). Chế độ Hybrid: model chỉ được gọi ở bước cần suy nghĩ.",
+  "providers": {
+    "ollama": {
+      "label": "Ollama (chạy trên máy)",
+      "api": "ollama",
+      "base_url": "http://127.0.0.1:11434",
+      "default_model": "qwen3.5:4b",
+      "timeout_s": 300,
+      "min_interval_s": 0,
+      "key_url": "https://ollama.com/download"
+    }
+  },
+  "presets": {
+    "ollama": {
+      "label": "Model trên máy (Ollama)",
+      "note": "Miễn phí, không giới hạn lượt, không cần mạng.",
+      "tiers": {
+        "reasoning": {
+          "provider": "ollama",
+          "model": "auto"
+        },
+        "standard": {
+          "provider": "ollama",
+          "model": "auto"
+        },
+        "fast": {
+          "provider": "ollama",
+          "model": "auto"
+        }
+      },
+      "fallback": {}
+    }
+  },
+  "default_preset": "ollama",
+  "suggested_models": [
+    {
+      "name": "qwen3.5:4b",
+      "note": "Khuyên dùng · GPU 8GB hoặc RAM 16GB · tải ~3,4GB"
+    },
+    {
+      "name": "qwen3.5:9b",
+      "note": "Viết tốt hơn · GPU 12GB · tải ~6,6GB"
+    },
+    {
+      "name": "gemma4:12b",
+      "note": "Mạnh · GPU 16GB · tải ~7,7GB"
+    }
+  ]
+}

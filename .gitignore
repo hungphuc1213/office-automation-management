@@ -1,0 +1,13 @@
+.env
+apps/api/.venv/
+apps/api/data/
+__pycache__/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/.env.local
+*.db
+*.db-shm
+*.db-wal
+*.lock
+.vercel/
+docs/ui-preview/
